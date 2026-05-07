@@ -15,6 +15,17 @@ const BreadcrumbWrapper = () => {
 
   const segments = pathname.split("/").filter(Boolean);
 
+  if (segments[0] === "industries") {
+    return (
+      <BannerSection
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Success Stories", href: undefined },
+        ]}
+      />
+    );
+  }
+
   const items = [
     { label: "Home", href: "/" },
     ...segments.map((_, index) => {
